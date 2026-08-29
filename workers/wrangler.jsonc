@@ -1,0 +1,25 @@
+{
+  "name": "aistarterhub-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-21",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  },
+  "kv_namespaces": [
+    { "binding": "ASH_PAYMENTS", "id": "e5ad76e354c84598829d2d8431f16ad6" }
+  ],
+  "routes": [
+    { "pattern": "aistarterhub-api.fixnowhelp.com", "custom_domain": true }
+  ],
+  "vars": {
+    "FRONTEND_ORIGIN": "https://aistarterhub.fixnowhelp.com",
+    "ALLOWED_ORIGINS": "https://aistarterhub.fixnowhelp.com,https://aistarterhub.pages.dev,http://localhost:3000,http://127.0.0.1:3000,http://localhost:4173",
+    "MAIL_FROM": "hello@fixnowhelp.com",
+    "MAIL_FROM_NAME": "AI Starter Hub",
+    "MAIL_CONTACT": "hello@fixnowhelp.com",
+    "ADMIN_NOTIFY_EMAIL": "butchvirtucio@gmail.com"
+  },
+  "send_email": [{ "name": "EMAIL" }]
+}

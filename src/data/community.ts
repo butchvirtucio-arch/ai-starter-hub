@@ -1,95 +1,57 @@
-export type CommunityPost = {
+export type SampleQuestion = {
   id: string;
-  author: string;
-  role: "learner" | "owner" | "expert";
+  pack: string;
   title: string;
   body: string;
   tags: string[];
-  replies: number;
 };
 
-export type Webinar = {
+export type SampleTemplate = {
   id: string;
   title: string;
-  host: string;
-  date: string;
-  minutes: number;
-  audience: string;
-};
-
-export type SharedTemplate = {
-  id: string;
-  title: string;
-  author: string;
+  pack: string;
   category: string;
-  downloads: number;
   summary: string;
 };
 
-export const posts: CommunityPost[] = [
+/** Written examples from the packs — not a live forum. */
+export const sampleQuestions: SampleQuestion[] = [
   {
     id: "p1",
-    author: "Maya R.",
-    role: "learner",
-    title: "How do I know if my prompt is good enough for school work?",
-    body: "I keep getting vague answers for my research summary. What checklist do you use?",
+    pack: "AI Foundations",
+    title: "How do I know if my prompt is good enough?",
+    body: "Give a role, the task, and a constraint. Example: “You are a café supervisor. Draft a 60-word Messenger reply. Do not promise a cash refund.”",
     tags: ["prompting", "beginners"],
-    replies: 12,
   },
   {
     id: "p2",
-    author: "Carlo T.",
-    role: "owner",
-    title: "Shared our HR welcome bot flow for a 12-person cafe team",
-    body: "Cut day-1 questions by half. Happy to share the Taglish script if useful.",
-    tags: ["hr", "templates", "PH"],
-    replies: 28,
+    pack: "Business playbooks",
+    title: "What should a small shop automate first?",
+    body: "Hours, prices, and location replies — not refunds or medical advice. Keep a named person for money and complaints.",
+    tags: ["sme", "PH"],
   },
   {
     id: "p3",
-    author: "Dr. Aisha K.",
-    role: "expert",
-    title: "Webinar notes: keeping humans in the loop for customer refunds",
-    body: "Automation is great until money moves. Here’s a simple escalation rule set.",
-    tags: ["customer-service", "ethics"],
-    replies: 19,
+    pack: "AI Ethics",
+    title: "When must a human review an AI draft?",
+    body: "If the reply could move money, grades, health, or legal standing — a person approves it before it is sent.",
+    tags: ["ethics", "customer-service"],
   },
 ];
 
-export const webinars: Webinar[] = [
-  {
-    id: "w1",
-    title: "AI for First-Time Business Owners",
-    host: "Lina Mercado",
-    date: "Jul 18, 2026 · 7:00 PM PHT",
-    minutes: 45,
-    audience: "Business",
-  },
-  {
-    id: "w2",
-    title: "Ethics Checkpoint Workshop",
-    host: "Dr. Aisha K.",
-    date: "Jul 25, 2026 · 6:30 PM PHT",
-    minutes: 40,
-    audience: "Learners + teams",
-  },
-];
-
-export const sharedTemplates: SharedTemplate[] = [
+export const sampleTemplates: SampleTemplate[] = [
   {
     id: "st1",
-    title: "Taglish FAQ bot for food delivery",
-    author: "Carlo T.",
-    category: "Customer Service",
-    downloads: 214,
-    summary: "Intent list + reply drafts for late orders and refunds.",
+    title: "Taglish FAQ outline for food pickup",
+    pack: "Business playbooks",
+    category: "Customer service",
+    summary: "Intent list (hours, late order, refund) plus which lines stay human-only.",
   },
   {
     id: "st2",
-    title: "Weekly promo pack for retail SMEs",
-    author: "Bea S.",
+    title: "Weekly promo caption checklist",
+    pack: "Business playbooks",
     category: "Marketing",
-    downloads: 167,
-    summary: "Caption formulas and approval checklist in English + Filipino.",
+    summary: "Short English + Filipino caption formula and an approval tick before posting.",
   },
 ];

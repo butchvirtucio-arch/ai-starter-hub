@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { navLinks, site } from "@/data/site";
+import { navLinks, siblingProducts, site } from "@/data/site";
 
 export function SiteFooter() {
   return (
@@ -8,8 +8,8 @@ export function SiteFooter() {
         <div>
           <p className="font-display text-2xl font-semibold">{site.name}</p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/70">
-            {site.tagline} Built for beginners and SME owners who need one place
-            to learn and apply AI.
+            {site.tagline} Self-paced training packs for beginners and SME
+            owners — not a live tutor, and not shop automation setup.
           </p>
         </div>
         <div>
@@ -24,18 +24,41 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/privacy" className="hover:text-white">
+                Privacy
+              </Link>
+            </li>
+            <li>
+              <Link href="/terms" className="hover:text-white">
+                Terms
+              </Link>
+            </li>
           </ul>
         </div>
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/45">
-            Focus regions
+            Family
           </p>
           <ul className="mt-3 space-y-2 text-sm text-white/80">
-            {site.regions.map((region) => (
-              <li key={region}>{region}</li>
+            {siblingProducts.map((item) => (
+              <li key={item.href}>
+                <a href={item.href} className="hover:text-white">
+                  {item.name}
+                </a>
+                <span className="block text-xs text-white/45">{item.note}</span>
+              </li>
             ))}
           </ul>
-          <p className="mt-4 text-sm text-white/60">{site.contactEmail}</p>
+          <p className="mt-4 text-sm text-white/80">
+            <a
+              href={`mailto:${site.contactEmail}`}
+              className="hover:text-white"
+            >
+              Contact
+            </a>
+          </p>
+          <p className="mt-1 text-xs text-white/45">{site.contactEmail}</p>
         </div>
       </div>
       <div className="border-t border-white/10 px-4 py-4 text-center text-xs text-white/45 md:px-6">
